@@ -95,6 +95,7 @@ local realmToNumber = {
     ["렉사르"      ] =  '8',
     ["말퓨리온"    ] =  '9',
     ["불타는군단"  ] = '10',
+    ["불타는 군단" ] = '10',
     ["세나리우스"  ] = '11',
     ["스톰레이지"  ] = '12',
     ---["아즈샤라"    ] = ' 13',
@@ -388,6 +389,7 @@ function core:UpdatePlayers()
     playerRealm = playerRealm or GetRealmName()
 
     if playerName and playerRealm then
+      playerRealm = playerRealm:gsub("%s+", "") # "불타는 군단" -> "불타는군단"
       players[format("%s-%s", playerName, playerRealm)] = { name = playerName, realm = playerRealm }
     end
   end
