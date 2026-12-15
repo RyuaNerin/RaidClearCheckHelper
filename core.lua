@@ -389,7 +389,7 @@ function core:UpdatePlayers()
     playerRealm = playerRealm or GetRealmName()
 
     if playerName and playerRealm then
-      playerRealm = playerRealm:gsub("%s+", "") # "불타는 군단" -> "불타는군단"
+      playerRealm = playerRealm:gsub("%s+", "") -- "불타는 군단" -> "불타는군단"
       players[format("%s-%s", playerName, playerRealm)] = { name = playerName, realm = playerRealm }
     end
   end
